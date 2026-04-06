@@ -11,12 +11,12 @@ def generate_suffixes():
     Returns a list of numeric suffixes to append to each word.
     Modify this list to change which suffixes are added.
     """
-    # Just the two suffixes you mentioned in the example
+    # Just two static suffixes for now 
     suffixes = ["01", "2001"]
 
     # If you want more common suffixes, uncomment the lines below:
-    suffixes.extend([f"{i:02d}" for i in range(10, 100)])  # 10-99
-    suffixes.extend([str(year) for year in range(1990, 2026)])  # years 1990-2025
+    #suffixes.extend([f"{i:02d}" for i in range(10, 100)])  # 10-99
+    #suffixes.extend([str(year) for year in range(1990, 2026)])  # years 1990-2025
 
     return suffixes
 
@@ -45,7 +45,7 @@ def expand_wordlist(input_file, output_file):
 
     output_lines = []
     for word in words:
-        output_lines.append(word)  # keep original
+        output_lines.append(word)  # to basically keep original
         for suffix in suffixes:
             output_lines.append(f"{word}{suffix}")
 
@@ -58,10 +58,10 @@ def expand_wordlist(input_file, output_file):
         print(f"Error writing output file: {e}")
 
 
-# ========== EDIT THESE TWO PATHS ==========
-INPUT_FILE = r"C:\Users\USER\Desktop\nigerian_wordlist_500k.txt"  # Change to your input file path
-OUTPUT_FILE = "expanded.txt"  # Change to your desired output file path
-# =========================================
+# Edit both variables 
+INPUT_FILE = r"path/file_name"  # Change to your input file path
+OUTPUT_FILE = "path/file_nmae"  # Change to your desired output file path
+
 
 if __name__ == "__main__":
     expand_wordlist(INPUT_FILE, OUTPUT_FILE)
